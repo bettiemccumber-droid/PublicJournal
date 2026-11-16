@@ -9,6 +9,7 @@ import {
   articles,
   getArticleBySlug,
 } from "@/data/articles";
+import { getPublishedPost } from "@/lib/publish/posts-store";
 import { getRelatedArticlesWithFallback } from "@/lib/articles";
 import { formatDate, renderContent } from "@/lib/utils";
 
@@ -36,11 +37,27 @@ export async function generateMetadata({
 /**
  * Blog article detail page with hero overlay and two-column layout.
  */
+export const dynamic = "force-dynamic";
+
 export default async function ArticlePage({ params }: ArticlePageProps) {
   const { slug } = await params;
   const article = getArticleBySlug(slug);
 
-  if (!article) notFound();
+  if (!article) {
+    let remote: Record<string, unknown> | null = null;
+    try {
+      remote = await getPublishedPost(slug);
+    } catch {
+      remote = null;
+    }
+    if (!remote || typeof remote.bodyHtml !== "string") notFound();
+    return (
+      <article className="max-w-3xl mx-auto px-4 py-24">
+        <h1 className="font-display text-4xl font-bold mb-6">{String(remote.title || "")}</h1>
+        <div className="article-body" dangerouslySetInnerHTML={{ __html: remote.bodyHtml }} />
+      </article>
+    );
+  }
 
   const related = getRelatedArticlesWithFallback(article, articles);
 

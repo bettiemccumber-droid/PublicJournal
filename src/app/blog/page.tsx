@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import ArticleCard from "@/components/ArticleCard";
+import PublishedNotes from "@/components/PublishedNotes";
 import BlogFilters from "@/components/BlogFilters";
 import PageHeader from "@/components/PageHeader";
 import Pagination from "@/components/Pagination";
@@ -49,6 +50,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
         title="The Journal"
         description="In-depth reviews, platform comparisons, and curated recommendations."
       />
+      <PublishedNotes />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
         <div className="lg:hidden mb-8">
