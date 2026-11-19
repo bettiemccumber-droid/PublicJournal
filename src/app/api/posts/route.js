@@ -7,9 +7,9 @@ import {
   toPublicPost,
   toStoredPost,
   uniqueSlug,
-} from "../../../../lib/publish/post-record.js";
-import { articlePath } from "../../../../lib/publish/site-config.js";
-import { appendPublishedPost, listPublishedPosts, StorageError } from "../../../../lib/publish/posts-store.js";
+} from "../../../lib/publish/post-record.js";
+import { articlePath } from "../../../lib/publish/site-config.js";
+import { appendPublishedPost, listPublishedPosts, StorageError } from "../../../lib/publish/posts-store.js";
 
 export const dynamic = "force-dynamic";
 

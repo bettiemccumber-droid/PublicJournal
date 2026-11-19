@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ArticleSidebar from "@/components/ArticleSidebar";
 import CategoryBadge from "@/components/CategoryBadge";
+import ReadingProgress from "@/components/ReadingProgress";
 import RelatedArticles from "@/components/RelatedArticles";
 import {
   articles,
@@ -31,6 +32,20 @@ export async function generateMetadata({
   return {
     title: article.title,
     description: article.excerpt,
+    openGraph: {
+      title: article.title,
+      description: article.excerpt,
+      type: "article",
+      publishedTime: article.date,
+      authors: [article.author],
+      images: [{ url: article.image, alt: article.imageAlt }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: article.title,
+      description: article.excerpt,
+      images: [article.image],
+    },
   };
 }
 
@@ -63,6 +78,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
   return (
     <article>
+      <ReadingProgress />
       <header className="relative min-h-[420px] lg:min-h-[480px] flex items-end">
         <Image
           src={article.image}

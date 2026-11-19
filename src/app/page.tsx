@@ -30,8 +30,8 @@ export default function HomePage() {
     <>
       <Hero />
 
-      <div className="overflow-hidden border-y border-ink-950/5 bg-ink-950 py-3">
-        <div className="flex animate-marquee whitespace-nowrap">
+      <div className="overflow-hidden border-y border-ink-950/5 bg-ink-950 py-3" aria-hidden="true">
+        <div className="flex animate-marquee whitespace-nowrap motion-reduce:animate-none motion-reduce:justify-center">
           {[...marqueeItems, ...marqueeItems].map((item, i) => (
             <span
               key={`${item}-${i}`}

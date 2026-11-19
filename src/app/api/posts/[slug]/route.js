@@ -1,6 +1,6 @@
 import { timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
-import { getPublishedBody, removePublishedPost, StorageError } from "../../../../../lib/publish/posts-store.js";
+import { getPublishedBody, removePublishedPost, StorageError } from "../../../../lib/publish/posts-store.js";
 
 export const dynamic = "force-dynamic";
 
