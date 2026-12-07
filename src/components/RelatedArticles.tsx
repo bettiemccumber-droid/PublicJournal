@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Article } from "@/types";
 import CategoryBadge from "@/components/CategoryBadge";
+import PrBadge from "@/components/PrBadge";
 import SectionHeading from "@/components/SectionHeading";
 import { formatDate } from "@/lib/utils";
 
@@ -41,7 +42,10 @@ export default function RelatedArticles({ articles }: RelatedArticlesProps) {
                 />
               </div>
               <div className="p-5 flex flex-col flex-1">
-                <CategoryBadge category={article.category} />
+                <div className="flex flex-wrap items-center gap-2">
+                  {article.isPr ? <PrBadge /> : null}
+                  <CategoryBadge category={article.category} />
+                </div>
                 <h3 className="mt-3 font-display text-base font-bold text-ink-950 line-clamp-2 group-hover:text-accent-600 transition-colors">
                   {article.title}
                 </h3>

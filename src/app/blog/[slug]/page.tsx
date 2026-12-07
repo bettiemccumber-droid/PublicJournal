@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ArticleSidebar from "@/components/ArticleSidebar";
 import CategoryBadge from "@/components/CategoryBadge";
+import PrBadge from "@/components/PrBadge";
 import ReadingProgress from "@/components/ReadingProgress";
 import RelatedArticles from "@/components/RelatedArticles";
 import {
@@ -102,6 +103,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
           <div className="max-w-3xl animate-fade-in-up">
             <div className="flex flex-wrap items-center gap-3 mb-4">
+              {article.isPr ? <PrBadge onDark size="md" /> : null}
               <CategoryBadge category={article.category} variant="onDark" />
               <time
                 dateTime={article.date}
@@ -120,6 +122,12 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             <p className="mt-5 text-lg text-white/75 leading-relaxed max-w-2xl">
               {article.excerpt}
             </p>
+            {article.isPr ? (
+              <p className="mt-4 inline-flex items-center gap-2 rounded-xl bg-white/10 border border-white/15 px-3 py-2 text-sm text-white/80 backdrop-blur-sm">
+                <PrBadge onDark />
+                本記事は広告（PR）を含みます。
+              </p>
+            ) : null}
           </div>
         </div>
       </header>

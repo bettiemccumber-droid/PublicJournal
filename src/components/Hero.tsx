@@ -6,6 +6,7 @@ import Link from "next/link";
 import { siteConfig } from "@/data/site";
 import { sortArticlesByDate, articles } from "@/data/articles";
 import CategoryBadge from "@/components/CategoryBadge";
+import PrBadge from "@/components/PrBadge";
 import { formatDate } from "@/lib/utils";
 
 /**
@@ -102,7 +103,10 @@ export default function Hero() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/20 to-transparent" />
                   <div className="absolute bottom-4 left-4 right-4">
-                    <CategoryBadge category={latestArticle.category} variant="overlay" />
+                    <div className="flex flex-wrap items-center gap-2">
+                      {latestArticle.isPr ? <PrBadge onDark /> : null}
+                      <CategoryBadge category={latestArticle.category} variant="overlay" />
+                    </div>
                     <h2 className="mt-3 font-display text-lg sm:text-xl font-bold text-white line-clamp-2 group-hover:text-accent-300 transition-colors">
                       {latestArticle.title}
                     </h2>

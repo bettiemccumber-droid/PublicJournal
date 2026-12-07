@@ -17,6 +17,7 @@ export const articles: Article[] = [
     imageAlt: "彩り豊かな三段重のおせちと祝酒のセット",
     tags: ["winter gourmet", "osechi", "japan", "gift"],
     featured: true,
+    isPr: true,
     content: `
 <aside class="rounded-2xl border border-ink-950/10 bg-cream-200/80 px-4 py-3 text-sm text-ink-500 mb-8">本記事は広告（PR）を含みます。紹介する商品・サービスにはアフィリエイトリンクが設定されています。</aside>
 

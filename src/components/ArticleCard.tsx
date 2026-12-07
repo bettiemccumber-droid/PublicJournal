@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Article } from "@/types";
 import CategoryBadge from "@/components/CategoryBadge";
+import PrBadge from "@/components/PrBadge";
 import { getCategoryStyle } from "@/lib/design";
 import { formatDate } from "@/lib/utils";
 
@@ -47,7 +48,8 @@ export default function ArticleCard({
             />
           </div>
           <div className="relative h-full flex flex-col justify-end p-6 sm:p-8">
-            <div className="absolute top-4 left-4 right-4 z-10">
+            <div className="absolute top-4 left-4 right-4 z-10 flex flex-wrap items-center gap-2">
+              {article.isPr ? <PrBadge onDark size="md" /> : null}
               <CategoryBadge category={article.category} size="md" variant="overlay" />
             </div>
             <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-tight group-hover:text-accent-200 transition-colors">
@@ -87,7 +89,10 @@ export default function ArticleCard({
             />
           </div>
           <div className="md:col-span-3 p-6 sm:p-8 flex flex-col justify-center">
-            <CategoryBadge category={article.category} />
+            <div className="flex flex-wrap items-center gap-2">
+              {article.isPr ? <PrBadge /> : null}
+              <CategoryBadge category={article.category} />
+            </div>
             <h2 className="mt-3 font-display text-xl sm:text-2xl font-bold text-ink-950 group-hover:text-accent-600 transition-colors line-clamp-2">
               {article.title}
             </h2>
@@ -128,7 +133,10 @@ export default function ArticleCard({
             />
           </div>
           <div className="min-w-0 flex-1">
-            <CategoryBadge category={article.category} />
+            <div className="flex flex-wrap items-center gap-2">
+              {article.isPr ? <PrBadge /> : null}
+              <CategoryBadge category={article.category} />
+            </div>
             <h2 className="mt-2 font-display text-base font-bold text-ink-950 line-clamp-2 group-hover:text-accent-600 transition-colors">
               {article.title}
             </h2>
@@ -156,7 +164,10 @@ export default function ArticleCard({
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />
           <div className="absolute inset-x-0 top-0 z-10 p-3 sm:p-4 bg-gradient-to-b from-ink-950/50 to-transparent pointer-events-none">
-            <CategoryBadge category={article.category} variant="overlay" />
+            <div className="flex flex-wrap items-center gap-2">
+              {article.isPr ? <PrBadge onDark /> : null}
+              <CategoryBadge category={article.category} variant="overlay" />
+            </div>
           </div>
           <div
             className={`absolute bottom-0 inset-x-0 h-1/3 bg-gradient-to-t ${style.accent} to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500`}

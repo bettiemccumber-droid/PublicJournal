@@ -23,6 +23,8 @@ export interface Article {
   imageAlt: string;
   tags: string[];
   featured?: boolean;
+  /** When true, show a visible PR / sponsored disclosure badge. */
+  isPr?: boolean;
 }
 
 /**
