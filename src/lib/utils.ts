@@ -84,6 +84,18 @@ export function getStarRating(rating: number): boolean[] {
  * Inline markdown helpers shared by list items and paragraphs.
  * @param text - Raw markdown fragment
  */
+/**
+ * Affinity / CTA link styles for soft-sell article copy.
+ */
+const LINK_STYLES = {
+  default:
+    "text-accent-600 underline underline-offset-4 decoration-accent-300 hover:text-accent-500 hover:decoration-accent-500 transition-colors font-medium",
+  soft: "text-ink-800 border-b border-dashed border-accent-400/70 hover:text-accent-600 hover:border-accent-500 transition-colors",
+  strong:
+    "text-accent-600 font-semibold underline decoration-2 underline-offset-[5px] decoration-accent-400/60 hover:decoration-accent-500 transition-colors",
+  pill: "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-accent-50 text-accent-700 font-medium hover:bg-accent-100 transition-colors",
+} as const;
+
 function formatInline(text: string): string {
   return text
     .replace(
@@ -91,8 +103,13 @@ function formatInline(text: string): string {
       `<img src="$2" alt="$1" class="w-full rounded-2xl my-6 shadow-soft" loading="lazy" />`
     )
     .replace(
+      /\[(soft|strong|pill):([^\]]+)\]\(([^)]+)\)/g,
+      (_m, style: keyof typeof LINK_STYLES, label: string, href: string) =>
+        `<a href="${href}" target="_blank" rel="noopener noreferrer sponsored" class="${LINK_STYLES[style]}">${label}</a>`
+    )
+    .replace(
       /\[([^\]]+)\]\(([^)]+)\)/g,
-      `<a href="$2" target="_blank" rel="noopener noreferrer sponsored" class="text-accent-600 underline underline-offset-4 decoration-accent-300 hover:text-accent-500 hover:decoration-accent-500 transition-colors font-medium">$1</a>`
+      `<a href="$2" target="_blank" rel="noopener noreferrer sponsored" class="${LINK_STYLES.default}">$1</a>`
     )
     .replace(/\*\*(.*?)\*\*/g, "<strong class='text-ink-950'>$1</strong>")
     .replace(/\*(.*?)\*/g, "<em>$1</em>");
