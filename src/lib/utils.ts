@@ -81,6 +81,24 @@ export function getStarRating(rating: number): boolean[] {
 }
 
 /**
+ * Inline markdown helpers shared by list items and paragraphs.
+ * @param text - Raw markdown fragment
+ */
+function formatInline(text: string): string {
+  return text
+    .replace(
+      /!\[([^\]]*)\]\(([^)]+)\)/g,
+      `<img src="$2" alt="$1" class="w-full rounded-2xl my-6 shadow-soft" loading="lazy" />`
+    )
+    .replace(
+      /\[([^\]]+)\]\(([^)]+)\)/g,
+      `<a href="$2" target="_blank" rel="noopener noreferrer sponsored" class="text-accent-600 underline underline-offset-4 decoration-accent-300 hover:text-accent-500 hover:decoration-accent-500 transition-colors font-medium">$1</a>`
+    )
+    .replace(/\*\*(.*?)\*\*/g, "<strong class='text-ink-950'>$1</strong>")
+    .replace(/\*(.*?)\*/g, "<em>$1</em>");
+}
+
+/**
  * Convert markdown-style content to simple HTML paragraphs.
  * @param content - Plain text / markdown content
  */
@@ -97,6 +115,17 @@ export function renderContent(content: string): string {
       if (trimmed.startsWith("### ")) {
         return `<h3 class="text-xl font-semibold text-ink-950 mt-8 mb-3">${trimmed.slice(4)}</h3>`;
       }
+      if (
+        trimmed.startsWith("<aside") ||
+        trimmed.startsWith("<figure") ||
+        trimmed.startsWith("<div") ||
+        trimmed.startsWith("<p class=")
+      ) {
+        return trimmed;
+      }
+      if (trimmed.startsWith("![") && trimmed.includes("](")) {
+        return formatInline(trimmed);
+      }
       if (trimmed.startsWith("|")) {
         const rows = trimmed.split("\n").filter((r) => !r.includes("---"));
         const tableRows = rows
@@ -110,7 +139,7 @@ export function renderContent(content: string): string {
               idx === 0
                 ? "px-4 py-3 text-left text-sm font-semibold text-ink-950 bg-cream-200"
                 : "px-4 py-3 text-sm text-ink-600 border-t border-ink-950/5";
-            return `<tr>${cells.map((c) => `<${tag} class="${cellClass}">${c}</${tag}>`).join("")}</tr>`;
+            return `<tr>${cells.map((c) => `<${tag} class="${cellClass}">${formatInline(c)}</${tag}>`).join("")}</tr>`;
           })
           .join("");
         return `<div class="overflow-x-auto my-6 rounded-2xl border border-ink-950/8 shadow-soft"><table class="min-w-full"><tbody>${tableRows}</tbody></table></div>`;
@@ -120,7 +149,7 @@ export function renderContent(content: string): string {
           .split("\n")
           .map(
             (line) =>
-              `<li class="text-ink-600 leading-relaxed">${line.replace(/^- /, "").replace(/\*\*(.*?)\*\*/g, "<strong class='text-ink-950'>$1</strong>")}</li>`
+              `<li class="text-ink-600 leading-relaxed">${formatInline(line.replace(/^- /, ""))}</li>`
           )
           .join("");
         return `<ul class="list-disc list-inside space-y-2 my-4">${items}</ul>`;
@@ -130,16 +159,13 @@ export function renderContent(content: string): string {
           .split("\n")
           .map(
             (line) =>
-              `<li class="text-ink-600 leading-relaxed">${line.replace(/^\d+\.\s/, "").replace(/\*\*(.*?)\*\*/g, "<strong class='text-ink-950'>$1</strong>")}</li>`
+              `<li class="text-ink-600 leading-relaxed">${formatInline(line.replace(/^\d+\.\s/, ""))}</li>`
           )
           .join("");
         return `<ol class="list-decimal list-inside space-y-2 my-4">${items}</ol>`;
       }
 
-      const html = trimmed
-        .replace(/\*\*(.*?)\*\*/g, "<strong class='text-ink-950'>$1</strong>")
-        .replace(/\*(.*?)\*/g, "<em>$1</em>");
-      return `<p class="text-ink-600 leading-relaxed my-4 text-[1.05rem]">${html}</p>`;
+      return `<p class="text-ink-600 leading-relaxed my-4 text-[1.05rem]">${formatInline(trimmed)}</p>`;
     })
     .join("");
 }
