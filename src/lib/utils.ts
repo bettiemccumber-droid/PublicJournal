@@ -90,10 +90,10 @@ export function getStarRating(rating: number): boolean[] {
 const LINK_STYLES = {
   default:
     "text-accent-600 underline underline-offset-4 decoration-accent-300 hover:text-accent-500 hover:decoration-accent-500 transition-colors font-medium",
-  soft: "text-ink-800 border-b border-dashed border-accent-400/70 hover:text-accent-600 hover:border-accent-500 transition-colors",
+  soft: "text-accent-600/90 border-b border-dashed border-accent-400 hover:text-accent-500 hover:border-accent-500 transition-colors",
   strong:
     "text-accent-600 font-semibold underline decoration-2 underline-offset-[5px] decoration-accent-400/60 hover:decoration-accent-500 transition-colors",
-  pill: "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-accent-50 text-accent-700 font-medium hover:bg-accent-100 transition-colors",
+  pill: "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-accent-50 text-accent-700 font-medium ring-1 ring-accent-200/80 hover:bg-accent-100 transition-colors",
 } as const;
 
 function formatInline(text: string): string {
