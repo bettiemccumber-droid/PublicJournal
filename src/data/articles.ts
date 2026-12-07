@@ -12,7 +12,7 @@ export const articles: Article[] = [
     excerpt:
       "忙しない一年の終わりに、自分への小さなご褒美を用意したくて。おせちや海の幸を眺めながら、今年の締めくくりを美味しく迎えるまでの記録です。",
     category: "Product Recommendations",
-    date: "2025-12-02",
+    date: "2026-12-02",
     readTime: "14 min read",
     author: "Elena Rodriguez",
     image: "/articles/winter-gourmet-2025/osechi-colorful-tier.jpg",
