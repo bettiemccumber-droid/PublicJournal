@@ -7,7 +7,7 @@ export const articles: Article[] = [
 
 
   {
-    slug: "winter-gourmet-reward-2025",
+    slug: "winter-gourmet-reward-2026",
     title: "今年の締めくくりは美味しいもので。私が選んだ冬のご褒美グルメ",
     excerpt:
       "忙しない一年の終わりに、自分への小さなご褒美を用意したくて。おせちや海の幸を眺めながら、今年の締めくくりを美味しく迎えるまでの記録です。",

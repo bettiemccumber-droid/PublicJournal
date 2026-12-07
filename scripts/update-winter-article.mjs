@@ -6,7 +6,7 @@ const link =
   "https://www.linkbux.com/track/cbc1yOfcjyuaJDRX8a2nqv6vkLTGdgaHtrtzYapX9t7s3f1hW0VBIzKywQ44H1daEPA_aYjzFKKs_c?url=https%3A%2F%2Fskynet-c.jp%2F%3Futm_source%3Daffiliate%26utm_medium%3Daccesstrade%26utm_campaign%3Dsepteni";
 
 const article = `  {
-    slug: "winter-gourmet-reward-2025",
+    slug: "winter-gourmet-reward-2026",
     title: "今年の締めくくりは美味しいもので。私が選んだ冬のご褒美グルメ",
     excerpt:
       "忙しない一年の終わりに、自分への小さなご褒美を用意したくて。おせちや海の幸を眺めながら、今年の締めくくりを美味しく迎えるまでの記録です。",
@@ -116,7 +116,7 @@ const article = `  {
     \`.trim(),
   },`;
 
-const marker = 'slug: "winter-gourmet-reward-2025"';
+const marker = 'slug: "winter-gourmet-reward-2026"';
 const nextMarker = 'slug: "best-portable-monitors-2026"';
 const startIdx = src.indexOf(marker);
 const nextIdx = src.indexOf(nextMarker);
